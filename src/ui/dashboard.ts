@@ -12,31 +12,56 @@ const HTML = String.raw`<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>MihanStack · میهن‌استک</title>
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%23009f6b'/><text x='16' y='22' font-size='16' text-anchor='middle' fill='white' font-family='sans-serif'>M</text></svg>">
+<script>
+(function () {
+  var root = document.documentElement;
+  var language = new URLSearchParams(location.search).get('lang');
+  var theme = 'system';
+  function validLanguage(value) { return value === 'en' || value === 'fa'; }
+  try {
+    theme = localStorage.getItem('mrz-theme');
+    if (!validLanguage(language)) language = localStorage.getItem('mrz-lang');
+    if (!validLanguage(language)) language = localStorage.getItem('mihan.lang');
+  } catch (error) {}
+  if (!validLanguage(language)) language = /^fa(?:-|$)/i.test(navigator.language) ? 'fa' : 'en';
+  root.lang = language;
+  root.dir = language === 'fa' ? 'rtl' : 'ltr';
+  root.dataset.theme = theme === 'light' || theme === 'dark' ? theme : 'system';
+})();
+</script>
 <style>
-  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e8ee; --dim:#8b93a7; --acc:#22c58b; --warn:#f2b84b; --err:#ef5b5b; --blue:#5aa2ff;
+  :root { --bg:#0f1115; --panel:#171a21; --line:#262b36; --text:#e6e8ee; --dim:#8b93a7; --acc:#22c58b; --warn:#f2b84b; --err:#ef5b5b; --blue:#5aa2ff; color-scheme:dark;
     --font: "Inter", "Vazirmatn", "Vazir", "Segoe UI", Tahoma, system-ui, sans-serif; --mono: ui-monospace, "JetBrains Mono", Menlo, Consolas, monospace; }
-  @media (prefers-color-scheme: light) { :root { --bg:#f6f7f9; --panel:#fff; --line:#e4e7ec; --text:#1d2330; --dim:#667085; } }
+  :root[data-theme=light] { --bg:#f6f7f9; --panel:#fff; --line:#e4e7ec; --text:#1d2330; --dim:#526077; --acc:#007553; --warn:#845100; --err:#b42636; --blue:#185da0; color-scheme:light; }
+  @media (prefers-color-scheme: light) { :root[data-theme=system] { --bg:#f6f7f9; --panel:#fff; --line:#e4e7ec; --text:#1d2330; --dim:#526077; --acc:#007553; --warn:#845100; --err:#b42636; --blue:#185da0; color-scheme:light; } }
   * { box-sizing: border-box; }
   body { margin:0; background:var(--bg); color:var(--text); font:14px/1.55 var(--font); }
   html[dir=rtl] body { font-family: "Vazirmatn","Vazir",Tahoma,var(--font); }
-  header { display:flex; align-items:center; gap:14px; padding:14px 22px; border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; }
-  .logo { width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#009f6b,#22c58b 60%,#f2b84b); display:grid; place-items:center; color:#fff; font-weight:800; }
+  header { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px 14px; padding:12px clamp(12px,3vw,22px); border-bottom:1px solid var(--line); position:sticky; top:0; background:var(--bg); z-index:2; }
+  .brand,.dashboard-actions { display:flex; align-items:center; gap:8px; }
+  .dashboard-actions { flex-wrap:wrap; }
+  .dashboard-actions :is(button,select) { min-height:44px; }
+  .logo { flex:none; width:34px; height:34px; border-radius:9px; background:linear-gradient(135deg,#009f6b,#22c58b 60%,#f2b84b); display:grid; place-items:center; color:#08271d; font-weight:800; }
   h1 { font-size:17px; margin:0; } .tag { color:var(--dim); font-size:12.5px; }
   .sp { flex:1; }
   button, select, input, textarea { font:inherit; color:inherit; background:var(--panel); border:1px solid var(--line); border-radius:8px; padding:6px 10px; }
-  button { cursor:pointer; } button.pri { background:var(--acc); border-color:var(--acc); color:#05291b; font-weight:700; }
+  button { cursor:pointer; } button.pri { background:var(--acc); border-color:var(--acc); color:var(--bg); font-weight:700; }
   button:hover { filter:brightness(1.1); }
-  main { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:18px; padding:18px 22px; }
-  @media (max-width:1050px) { main { grid-template-columns:1fr; } }
-  section { background:var(--panel); border:1px solid var(--line); border-radius:14px; padding:16px; }
-  section h2 { font-size:14px; margin:0 0 12px; display:flex; align-items:center; gap:8px; }
+  @media (prefers-reduced-motion:no-preference) { body, header, section, button, select, input, textarea { transition:background-color .22s ease,color .22s ease,border-color .22s ease; } }
+  :focus-visible { outline:2px solid var(--acc); outline-offset:3px; }
+  main { display:grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap:18px; padding:18px clamp(12px,3vw,22px); }
+  @media (max-width:1050px) { main { grid-template-columns:minmax(0,1fr); } }
+  @media (max-width:560px) { header { position:static; } }
+  section { background:var(--panel); border:1px solid var(--line); border-radius:14px; min-width:0; padding:clamp(11px,3vw,16px); }
+  section h2 { font-size:14px; margin:0 0 12px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
   section h2 .count { color:var(--dim); font-weight:400; }
-  .services { display:grid; grid-template-columns:repeat(auto-fill,minmax(250px,1fr)); gap:12px; }
+  .services { display:grid; grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr)); gap:12px; }
   .svc { border:1px solid var(--line); border-radius:12px; padding:12px; display:grid; gap:8px; }
   .svc .top { display:flex; justify-content:space-between; align-items:center; gap:8px; }
   .svc b { font-size:14.5px; } .cat { font:11px var(--mono); color:var(--dim); text-transform:uppercase; letter-spacing:.06em; }
-  .svc label { display:grid; grid-template-columns: 92px 1fr; align-items:center; gap:8px; font-size:12.5px; color:var(--dim); }
-  .svc code { font:11.5px var(--mono); color:var(--dim); direction:ltr; unicode-bidi:embed; }
+  .svc label { display:grid; grid-template-columns: 86px minmax(0,1fr); align-items:center; gap:8px; font-size:12.5px; color:var(--dim); }
+  .svc label :is(select,input) { min-width:0; }
+  .svc code { font:11.5px var(--mono); color:var(--dim); direction:ltr; unicode-bidi:embed; overflow-wrap:anywhere; }
   .pill { font:11px var(--mono); padding:2px 8px; border-radius:99px; background:#22c58b22; color:var(--acc); }
   .pill.bad { background:#ef5b5b22; color:var(--err); } .pill.warn { background:#f2b84b22; color:var(--warn); }
   table { width:100%; border-collapse:collapse; font-size:12.5px; }
@@ -44,12 +69,13 @@ const HTML = String.raw`<!doctype html>
   th { color:var(--dim); font-weight:500; position:sticky; top:0; background:var(--panel); }
   td.mono, .mono { font-family:var(--mono); direction:ltr; unicode-bidi:embed; }
   .log { max-height:520px; overflow:auto; }
+  .log table { min-width:32rem; }
   tr.row { cursor:pointer; } tr.row:hover { background:#ffffff08; }
   .s2 { color:var(--acc); } .s3 { color:var(--blue); } .s4 { color:var(--warn); } .s5, .s0 { color:var(--err); }
   pre { margin:0; white-space:pre-wrap; word-break:break-all; font:11.5px var(--mono); direction:ltr; text-align:left; background:var(--bg); padding:8px; border-radius:8px; }
   .grid2 { display:grid; grid-template-columns:1fr 1fr; gap:8px; } .grid2 > * { min-width:0; }
-  .stack { display:grid; gap:10px; }
-  .right { display:grid; gap:18px; align-content:start; }
+  .stack { display:grid; grid-template-columns:minmax(0,1fr); gap:10px; }
+  .right { display:grid; grid-template-columns:minmax(0,1fr); gap:18px; align-content:start; }
   .muted { color:var(--dim); font-size:12px; }
   .chaos-on { box-shadow: 0 0 0 1px var(--err) inset; }
   .sms { display:grid; gap:8px; max-height:260px; overflow:auto; }
@@ -61,21 +87,25 @@ const HTML = String.raw`<!doctype html>
 </head>
 <body>
 <header>
-  <div class="logo">M</div>
-  <div><h1>MihanStack <span class="muted">v__VERSION__</span></h1><div class="tag" data-t="tagline"></div></div>
-  <div class="sp"></div>
-  <span id="health" class="pill">●</span>
-  <button id="lang" title="فارسی / English">فا</button>
-  <button id="reset" data-t="reset"></button>
+  <div class="brand">
+    <div class="logo" aria-hidden="true">M</div>
+    <div><h1>MihanStack <span class="muted">v__VERSION__</span></h1><div class="tag" data-t="tagline"></div></div>
+  </div>
+  <div class="dashboard-actions">
+    <span id="health" class="pill">●</span>
+    <button id="lang" type="button" aria-label="فارسی / English">فا</button>
+    <select id="theme" data-aria="theme"><option value="system" data-t="themeSystem">System theme</option><option value="light" data-t="themeLight">Light</option><option value="dark" data-t="themeDark">Dark</option></select>
+    <button id="reset" data-t="reset"></button>
+  </div>
 </header>
 <main>
   <div class="stack">
     <section><h2><span data-t="services"></span><span class="count" id="svc-count"></span></h2><div class="services" id="services"></div></section>
     <section>
       <h2><span data-t="log"></span><span class="count" id="log-count"></span><span class="sp"></span>
-        <select id="log-filter"><option value="" data-t="all"></option></select>
+        <select id="log-filter" data-aria="logFilter"><option value="" data-t="all"></option></select>
         <button id="log-clear" data-t="clear"></button></h2>
-      <div class="log"><table><thead><tr><th>#</th><th data-t="time"></th><th data-t="service"></th><th data-t="request"></th><th data-t="status"></th><th data-t="scenario"></th><th>ms</th></tr></thead><tbody id="log"></tbody></table></div>
+      <div class="log" tabindex="0" role="region" data-aria="log"><table><thead><tr><th>#</th><th data-t="time"></th><th data-t="service"></th><th data-t="request"></th><th data-t="status"></th><th data-t="scenario"></th><th>ms</th></tr></thead><tbody id="log"></tbody></table></div>
     </section>
   </div>
   <div class="right">
@@ -116,14 +146,22 @@ const HTML = String.raw`<!doctype html>
     en: { tagline:"The local development cloud for Iranian services", services:"Services", log:"Request log", all:"all services", clear:"Clear", time:"Time", service:"Service", request:"Request", status:"Status", scenario:"Scenario", chaos:"Chaos mode", category:"Category", rate:"Failure rate", chaosHelp:"Randomly injects failures (failed payments, timeouts, 500s, bad keys…) into matching services.", chaosOn:"Stop chaos", chaosOff:"Start chaos", webhook:"Webhook playground", send:"Send callback", inbox:"SMS inbox", noSms:"No messages yet. SMS sent through Kavenegar or SMS.ir appear here (OTP codes included).", reset:"Reset state", latency:"Latency (ms)", enabled:"Enabled", autoRedirect:"Auto-redirect", up:"running", down:"offline", attempt:"Attempt" },
     fa: { tagline:"ابر توسعهٔ محلی برای سرویس‌های ایرانی", services:"سرویس‌ها", log:"گزارش درخواست‌ها", all:"همهٔ سرویس‌ها", clear:"پاک کردن", time:"زمان", service:"سرویس", request:"درخواست", status:"وضعیت", scenario:"سناریو", chaos:"حالت آشوب", category:"دسته", rate:"نرخ خطا", chaosHelp:"خطاهای تصادفی (پرداخت ناموفق، تایم‌اوت، خطای ۵۰۰، کلید نامعتبر و…) را در سرویس‌های انتخابی تزریق می‌کند.", chaosOn:"توقف آشوب", chaosOff:"شروع آشوب", webhook:"زمین بازی وب‌هوک", send:"ارسال کال‌بک", inbox:"صندوق پیامک", noSms:"هنوز پیامی نیست. پیامک‌های ارسالی از کاوه‌نگار یا SMS.ir (همراه کد تایید) اینجا نمایش داده می‌شوند.", reset:"بازنشانی", latency:"تأخیر (ms)", enabled:"فعال", autoRedirect:"بازگشت خودکار", up:"در حال اجرا", down:"قطع", attempt:"تلاش" }
   };
-  var lang = localStorage.getItem("mihan.lang") || ((navigator.language || "").slice(0,2) === "fa" ? "fa" : "en");
+  Object.assign(T.en, {
+    theme:"Theme", themeSystem:"System", themeLight:"Light", themeDark:"Dark", logFilter:"Filter requests by service"
+  });
+  Object.assign(T.fa, {
+    theme:"پوسته", themeSystem:"سیستم", themeLight:"روشن", themeDark:"تیره", logFilter:"فیلتر درخواست‌ها بر اساس سرویس"
+  });
+  var root = document.documentElement;
+  var lang = root.lang;
   var $ = function(s){ return document.querySelector(s); };
   var esc = function(s){ return String(s == null ? "" : s).replace(/[&<>"']/g, function(c){ return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]; }); };
   var t = function(k){ return (T[lang] || T.en)[k] || k; };
   var faDigits = function(s){ return lang === "fa" ? String(s).replace(/\d/g, function(d){ return "۰۱۲۳۴۵۶۷۸۹"[d]; }) : String(s); };
   function applyLang(){
-    document.documentElement.lang = lang; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
+    root.lang = lang; document.documentElement.dir = lang === "fa" ? "rtl" : "ltr";
     document.querySelectorAll("[data-t]").forEach(function(el){ el.textContent = t(el.getAttribute("data-t")); });
+    document.querySelectorAll("[data-aria]").forEach(function(el){ el.setAttribute("aria-label", t(el.dataset.aria)); });
     $("#lang").textContent = lang === "fa" ? "EN" : "فا";
     renderChaos(); renderServices();
   }
@@ -214,7 +252,23 @@ const HTML = String.raw`<!doctype html>
         }).join("");
       }).catch(function(err){ $("#wh-out").innerHTML = '<tr><td class="s5">'+esc(err.message)+'</td></tr>'; });
   });
-  $("#lang").addEventListener("click", function(){ lang = lang === "fa" ? "en" : "fa"; localStorage.setItem("mihan.lang", lang); applyLang(); renderLogs(); });
+  $("#lang").addEventListener("click", function(){
+    lang = lang === "fa" ? "en" : "fa";
+    try { localStorage.setItem("mrz-lang", lang); } catch (error) {}
+    var url = new URL(location.href);
+    url.searchParams.set("lang", lang);
+    history.replaceState(history.state, "", url);
+    applyLang(); renderLogs();
+  });
+  var theme = $("#theme");
+  theme.value = root.dataset.theme;
+  theme.addEventListener("change", function(){
+    root.dataset.theme = theme.value;
+    try {
+      if (theme.value === "system") localStorage.removeItem("mrz-theme");
+      else localStorage.setItem("mrz-theme", theme.value);
+    } catch (error) {}
+  });
   $("#reset").addEventListener("click", function(){ api("POST","/reset").then(function(){ logs = []; lastLog = 0; renderLogs(); renderSms([]); }); });
   Promise.all([loadServices(), api("GET","/chaos").then(function(c){ chaos = c; })]).then(function(){ applyLang(); poll(); setInterval(poll, 1000); });
 })();
