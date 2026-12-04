@@ -210,7 +210,7 @@ html[data-theme=light] .note{border-color:rgba(138,92,12,.35);background:rgba(23
 <link rel="stylesheet" href="/assets/studio-mark.css"><script defer src="motion.js"></script></head>
 <body>
 <header class="top"><div class="wrap">
-  <a class="brand" href="#"><img src="favicon.svg" alt=""> MihanStack <small>v0.1.1</small></a>
+  <a class="brand" href="#"><img src="favicon.svg" alt=""> MihanStack <small>v0.1.2</small></a>
   <nav>
     <a class="h" href="#services"><span lang="en">Services</span><span lang="fa">سرویس‌ها</span></a>
     <a class="h" href="#scenarios"><span lang="en">Scenarios</span><span lang="fa">سناریوها</span></a>
@@ -224,7 +224,7 @@ html[data-theme=light] .note{border-color:rgba(138,92,12,.35);background:rgba(23
 <main>
 <div class="hero"><div class="wrap hgrid">
   <div>
-    <span class="tag"><b>v0.1.1</b><span lang="en">LocalStack for Iranian APIs · MIT</span><span lang="fa">LocalStack برای APIهای ایرانی · MIT</span></span>
+    <span class="tag"><b>v0.1.2</b><span lang="en">LocalStack for Iranian APIs · MIT</span><span lang="fa">LocalStack برای APIهای ایرانی · MIT</span></span>
     <h1><span lang="en">The local development cloud for <span class="hl">Iranian services</span>.</span><span lang="fa">ابر توسعهٔ محلی برای <span class="hl">سرویس‌های ایرانی</span>.</span></h1>
     <p class="lead"><span lang="en">Run <b>Zarinpal, Zibal, Kavenegar and SMS.ir</b> on localhost with their real request formats and error codes. Flip a switch to get a declined payment, a duplicate bank callback or a verify with the wrong amount, without a merchant ID, API credit or a flaky sandbox.</span><span lang="fa"><b>زرین‌پال، زیبال، کاوه‌نگار و SMS.ir</b> را با همان قالب درخواست‌ها و کدهای خطا روی لوکال‌هاست اجرا کنید. با یک کلید، پرداخت ناموفق، بازگشت تکراری بانک یا تأیید با مبلغ اشتباه بگیرید؛ بدون شناسهٔ پذیرنده، اعتبار پیامک یا سندباکس ناپایدار.</span></p>
     <div class="cta">
@@ -360,7 +360,7 @@ docker run --rm -p 8585:8585 -v "$PWD/mihanstack.yml:/app/mihanstack.yml" mihans
 docker run --rm -p 8585:8585 mihanstack \
   start --host 0.0.0.0 --port 8585 --scenario zarinpal=duplicate_callback</pre>
 <pre class="pane" id="t3" hidden><span class="c"># .github/workflows/test.yml</span>
-- <span class="k">uses</span>: mrzroot/mihanstack@v0.1.1
+- <span class="k">uses</span>: mrzroot/mihanstack@v0.1.2
   <span class="k">id</span>: mihan
   <span class="k">with</span>:
     <span class="k">scenarios</span>: |

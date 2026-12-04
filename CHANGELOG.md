@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.1.2 — 2026-12-04
+
+### Changed
+- Local dashboard: improved mobile layout, keyboard focus and translated control labels. Use system, light or dark theme; language and theme settings persist.
+- GitHub Action examples reference `mrzroot/mihanstack@v0.1.2`.
+
 ## v0.1.1 — 2026-10-09
 
 ### Fixed
