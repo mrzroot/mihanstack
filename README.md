@@ -1,4 +1,4 @@
-<p align="center"><img src=".github/assets/banner.svg" alt="MihanStack: Local cloud for Iranian payment and SMS APIs" width="100%"></p>
+<p align="center"><a href="https://mrzroot.github.io/mihanstack/"><picture><source media="(prefers-color-scheme: dark)" srcset=".github/assets/mrz-banner-dark.svg"><img src=".github/assets/mrz-banner-light.svg" alt="MihanStack: Local cloud for Iranian payment and SMS APIs" width="100%"></picture></a></p>
 
 <p align="center">
   <a href="https://github.com/mrzroot/mihanstack/releases"><img alt="Latest release" src="https://img.shields.io/github/v/release/mrzroot/mihanstack?style=flat-square"></a>
